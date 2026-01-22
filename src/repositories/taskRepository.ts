@@ -1,14 +1,14 @@
 import { PrismaClient, Task, TaskStatus } from '@prisma/client'
 export interface TaskRepository {
-  createTask(data: {
+  createTask: (data: {
     title: string
     description?: string
     userId: number
-  }): Promise<Task>
+  }) => Promise<Task>
 
-  getTasksByUser(userId: number): Promise<Task[]>
+  getTasksByUser: (userId: number) => Promise<Task[]>
 
-  updateStatus(id: number, status: TaskStatus): Promise<Task>
+  updateStatus: (id: number, status: TaskStatus) => Promise<Task>
 }
 export const createTaskRepository = (prisma: PrismaClient) => ({
   createTask: (data: { title: string; description?: string; userId: number }) =>

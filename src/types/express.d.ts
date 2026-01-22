@@ -1,11 +1,10 @@
-import { Request } from 'express'
+import 'express'
 
-declare global {
-  namespace Express {
-    interface Request {
-      user?: {
-        id: number
-      }
+declare module 'express' {
+  export interface Request {
+    user?: {
+      id: number
+      email: string
     }
   }
 }

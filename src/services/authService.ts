@@ -3,8 +3,8 @@ import { signToken } from '../utils/jwt'
 import { AuthRepository } from '../repositories/authRepository'
 
 export interface AuthService {
-  register(email: string, password: string): Promise<string>
-  login(email: string, password: string): Promise<string>
+  register: (email: string, password: string) => Promise<string>
+  login: (email: string, password: string) => Promise<string>
 }
 
 export const createAuthService = (authRepo: AuthRepository): AuthService => ({
@@ -15,7 +15,7 @@ export const createAuthService = (authRepo: AuthRepository): AuthService => ({
     const hashed = await hashPassword(password)
     const user = await authRepo.createUser(email, hashed)
 
-    return signToken({ userId: user.id })
+    return signToken({ userId: user.id, email: user.email })
   },
 
   login: async (email: string, password: string) => {
@@ -25,6 +25,6 @@ export const createAuthService = (authRepo: AuthRepository): AuthService => ({
     const valid = await comparePassword(password, user.password)
     if (!valid) throw new Error('Invalid credentials')
 
-    return signToken({ userId: user.id })
+    return signToken({ userId: user.id, email: user.email })
   },
 })
