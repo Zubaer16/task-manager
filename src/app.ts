@@ -21,6 +21,7 @@ export const createApp = () => {
 
   // core middleware
   app.use(express.json())
+  app.use(express.urlencoded({ extended: true }))
 
   // ===== Dependency Injection =====
   const authRepo = createAuthRepository(prisma)

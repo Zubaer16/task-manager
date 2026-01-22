@@ -5,6 +5,7 @@ export const validate =
   (schema: ZodType<any>) =>
   (req: Request, _res: Response, next: NextFunction) => {
     try {
+      console.log('Validating:', req.body)
       schema.parse({
         body: req.body,
         params: req.params,
@@ -12,6 +13,7 @@ export const validate =
       })
       next()
     } catch (err: any) {
+      console.log('Validation error:', err.errors)
       next({
         statusCode: 400,
         message:
