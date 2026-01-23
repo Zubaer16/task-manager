@@ -12,6 +12,6 @@ export const taskRoutes = (controller: TaskController) => {
   router.use(authMiddleware)
   router.post('/', validate(createTaskSchema), controller.create)
   router.get('/', controller.myTasks)
-  router.patch('/', validate(updateTaskStatusSchema), controller.update)
+  router.patch('/:id', validate(updateTaskStatusSchema), controller.update)
   return router
 }

@@ -1,5 +1,4 @@
 import { z } from 'zod'
-import { TaskStatus } from '@prisma/client'
 
 export const createTaskSchema = z.object({
   body: z.object({
@@ -13,7 +12,6 @@ export const updateTaskStatusSchema = z.object({
     id: z.string().regex(/^\d+$/, 'Task id must be a number'),
   }),
   body: z.object({
-    // z.nativeEnum(TaskStatus) is deprecated → use z.enum()
-    status: z.enum(Object.values(TaskStatus) as [string, ...string[]]),
+    status: z.enum(['pending', 'inProgress', 'done']),
   }),
 })
